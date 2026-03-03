@@ -1,0 +1,163 @@
+<mujoco model="arm_description">
+  <default>
+    <default class="robot">
+      <default class="motor">
+        <joint frictionloss="0.0" armature="0" />
+        <position ctrlrange="-3.14159 3.14159" ctrllimited="true" kp="10" />
+      </default>
+      <default class="visual">
+        <geom contype="0" conaffinity="0" group="2" />
+      </default>
+      <default class="proxy_collision">
+        <geom type="box" condim="3" contype="1" conaffinity="1" group="3" mass="0" />
+      </default>
+    </default>
+  </default>
+
+  <compiler angle="radian" />
+
+  <option cone="elliptic" timestep="3e-3" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse=".8 .8 .8" ambient=".2 .2 .2" specular="1 1 1"/>
+    <rgba force="1 0 0 1"/>
+    <global azimuth="-40" elevation="-30"/>
+    <map force="0.01"/>
+    <quality shadowsize="256"/>
+    <scale contactwidth="0.075" contactheight="0.025" forcewidth="0.05" com="0.05" framewidth="0.01" framelength="0.2"/>
+  </visual>
+
+  <asset>
+    <material name="base_material" rgba="0.85 0.85 0.85 1" />
+    <material name="metal" rgba="0.517 0.529 0.537 1"/>
+    <material name="black" rgba="0.1 0.1 0.1 1"/>
+
+    <!-- Textures -->
+    <texture name="table_texture" type="2d" file="assets/small_meta_table_diffuse.png" />
+    <texture type="skybox" builtin="gradient" rgb1="1 1 1" rgb2="1 1 1" width="800" height="800"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge" rgb1="1 1 1" rgb2="1 1 1" markrgb="0 0 0"
+      width="300" height="300"/>
+
+    <!-- Materials -->
+    <material name="table_material" rgba="1.0 1.0 1.0 1.0" texture="table_texture" />
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0"/>
+
+    <!-- Meshes -->
+    <mesh name="Link_0.STL" file="assets/Link_0.STL" />
+    <mesh name="Link_1.STL" file="assets/Link_1.STL" />
+    <mesh name="Link_2_part1.STL" file="assets/Link_2_part1.STL" />
+    <mesh name="Link_2_part2.STL" file="assets/Link_2_part2.STL" />
+    <mesh name="tablelegs" file="assets/tablelegs.obj" />
+    <mesh name="tabletop" file="assets/tabletop.obj" />
+    <mesh name="Link_3.STL" file="assets/Link_3.STL" />
+    <mesh name="Link_4.STL" file="assets/Link_4.STL" />
+    <mesh name="Link_5.STL" file="assets/Link_5.STL" />
+    <mesh name="Link_6.STL" file="assets/Link_6.STL" />
+  </asset>
+
+  <worldbody>
+    <!-- Lighting -->
+    <light pos="0 0 3" dir="0 0 -1" directional="true"/>
+
+    <!-- Ground plane -->
+    <geom name="floor_visual" size="0 0 0.05" type="plane" material="groundplane" pos="0 0 -0.75"
+          contype="0" conaffinity="0" group="2"/>
+
+    <!-- Table visuals -->
+    <geom name="tabletop_visual" type="mesh" mesh="tabletop" material="table_material" pos="0 0 -0.75" quat="1 0 0 1" contype="0" conaffinity="0" group="2"/>
+    <geom name="tablelegs_visual" type="mesh" mesh="tablelegs" material="table_material" pos="0 0 -0.75" quat="1 0 0 1" contype="0" conaffinity="0" group="2"/>
+
+    <body name="Link_0" pos="0.00000000 0.00000000 0.00000000" quat="1 0 0 0" childclass="robot">
+      <inertial pos="0.00000000 0.00000000 0.00000000" quat="1.0 0.0 0.0 0.0" mass="0.495433467186066" diaginertia="0.000495906716184892 0.000501844781324666 0.000976550806599686" />
+      <geom name="Link_0_proxy" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="box" size="0.054013 0.054025 0.02427" class="proxy_collision" />
+      <geom name="Link_0_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="Link_0.STL" class="visual" />
+      <body name="Link_1" pos="0.0 0.0 0.050" quat="0.7071053478301295 -0.0012216817827086965 0.0027170761795236543 0.7071019389456431">
+        <joint name="Joint_1" type="hinge" ref="0.0" class="motor" range="-3.14 3.14" axis="0 0 1"/>
+        <inertial pos="0.00233303517128809 -0.000201203457518027 0.0161836921336685" quat="1.0 0.0 0.0 0.0" mass="0.115096221710961" diaginertia="9.2475047401558e-05 4.00015143451019e-05 8.44544443178301e-05" />
+        <geom name="Link_1_proxy" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="box" size="0.022011 0.027405 0.031049" class="proxy_collision" />
+        <geom name="Link_1_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="" type="mesh" mesh="Link_1.STL" class="visual" />
+        <body name="Link_2" pos="0.0127389581992879 -0.0251499999999623 0.0402999999999978" quat="0.05098975704708552 -0.05098975704708306 -0.705265938973577 -0.7052659389735743">
+          <joint name="Joint_2" type="hinge" class="motor" range="-3.14 3.14" axis="0 0 1"/>
+          <inertial pos="0.0780570375422681 -0.0088674340622745 0.0240329186177445" quat="1.0 0.0 0.0 0.0" mass="0.262127893857478" diaginertia="0.000114901331593358 0.000610112240999527 0.000585938107041635" />
+          <geom name="Link_2_proxy_part1" type="box" pos="0.079982 -0.002625 0.02515" size="0.091559 0.021938 0.027405" class="proxy_collision" />
+          <geom name="Link_2_proxy_part2" type="box" pos="0.082893 0 0.02565" size="0.088972 0.019575 0.023355" class="proxy_collision" />
+          <geom name="Link_2_visual_part1" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="base_material" type="mesh" mesh="Link_2_part1.STL" class="visual" />
+          <geom name="Link_2_visual_part2" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="metal" type="mesh" mesh="Link_2_part2.STL" class="visual" />
+          <body name="Link_3" pos="0.160000000000267 0 -0.00229999999998206" quat="0.06943825605941283 0.0 0.0 0.9975862512060937">
+            <joint name="Joint_3" type="hinge" class="motor" range="-3.14 3.14" axis="0 0 -1"/>
+            <inertial pos="0.0735490465153241 -0.0193684939862219 0.0260291733220808" quat="1.0 0.0 0.0 0.0" mass="0.262127893857478" diaginertia="0.000116813910307825 0.000466008659281839 0.000418021555796299" />
+            <geom name="Link_3_proxy" type="box" pos="0.072383 -0.014125 0.027236" size="0.07953 0.027112 0.027212" class="proxy_collision" />
+            <geom name="Link_3_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="base_material" type="mesh" mesh="Link_3.STL" class="visual" />
+            <body name="Link_4" pos="0.138999999999995 -0.022500000000037 -0.00365397222864563" quat="1.6155445744325867e-15 1.0 0.0 0.0">
+              <joint name="Joint_4" type="hinge" class="motor" range="-3.14 3.14" axis="0 0 1"/>
+              <inertial pos="0.0290324812561034 0.0308275832255656 -0.0302284308768422" quat="1.0 0.0 0.0 0.0" mass="0.26" diaginertia="9.80608942798305e-05 0.000109351384724414 5.28926596761056e-05" />
+              <geom name="Link_4_proxy" type="box" pos="0.031936 0.028705 -0.03045" size="0.043103 0.040226 0.027405" class="proxy_collision" />
+              <geom name="Link_4_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="metal" type="mesh" mesh="Link_4.STL" class="visual" />
+              <body name="Link_5" pos="0.058078218985555 0.0302999999999997 -0.0304500000000002" quat="0.7071067811865499 0.7071067811865451 0.0 0.0">
+                <joint name="Joint_5" type="hinge" class="motor" range="-3.14 3.14" axis="0 0 1"/>
+                <inertial pos="0.00361332956404915 -3.44973423708796E-05 0.01478189501244" quat="1.0 0.0 0.0 0.0" mass="0.169" diaginertia="2.73308194890512e-05 2.66620658675184e-05 3.74347009989327e-05" />
+                <geom name="Link_5_proxy" pos="0 0 0" quat="1.0 0.0 0.0 0.0" type="box" size="0.020925 0.0198 0.023287" class="proxy_collision" />
+                <geom name="Link_5_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="base_material" type="mesh" mesh="Link_5.STL" class="visual" />
+
+                <!-- FPV Camera on Link_5 -->
+                <camera name="fpv_camera" mode="fixed" fovy="90.0" pos="0.01 0 -0.05" quat="-0.5 0.5 0.5 -0.5" />
+
+                <body name="Link_6" pos="0.0235000000000267 0 0.0302999999999897" quat="0.49999999999999817 -0.5 0.5000000000000018 -0.5">
+                  <joint name="Joint_6" type="hinge" class="motor" range="-3.14 3.14" axis="0 0 1"/>
+                  <inertial pos="0.000111798786011107 -3.04064623025679E-05 0.0381722986137639" quat="1.0 0.0 0.0 0.0" mass="0.19" diaginertia="6.9704282069037e-06 3.794441586587e-05 4.19303939961101e-05" />
+                  <geom name="Link_6_proxy" type="box" pos="0 0 0.039" size="0.063 0.018893 0.0378" class="proxy_collision" />
+                  <geom name="Link_6_visual" pos="0 0 0" quat="1.0 0.0 0.0 0.0" material="metal" type="mesh" mesh="Link_6.STL" class="visual" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <site name="Link_0_site" pos="0 0 0" quat="1 0 0 0" />
+      <camera name="side_camera" mode="track" fovy="90.0" pos="0.0 1.5 0.6" xyaxes="-1.000 -0.008 0.000 0.004 -0.537 0.844"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <position name="Joint_1_ctrl" joint="Joint_1" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+    <position name="Joint_2_ctrl" joint="Joint_2" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+    <position name="Joint_3_ctrl" joint="Joint_3" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+    <position name="Joint_4_ctrl" joint="Joint_4" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+    <position name="Joint_5_ctrl" joint="Joint_5" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+    <position name="Joint_6_ctrl" joint="Joint_6" kp="30" kv="3.0"
+              ctrllimited="true" ctrlrange="-3.14159 3.14159"
+              forcelimited="true" forcerange="-10 10" />
+  </actuator>
+
+  <contact>
+    <exclude body1="Link_0" body2="Link_1" />
+    <exclude body1="Link_1" body2="Link_2" />
+    <exclude body1="Link_2" body2="Link_3" />
+    <exclude body1="Link_3" body2="Link_4" />
+    <exclude body1="Link_4" body2="Link_5" />
+    <exclude body1="Link_5" body2="Link_6" />
+  </contact>
+
+  <sensor>
+    <jointpos name="Joint_1_pos" joint="Joint_1"/>
+    <jointpos name="Joint_2_pos" joint="Joint_2"/>
+    <jointpos name="Joint_3_pos" joint="Joint_3"/>
+    <jointpos name="Joint_4_pos" joint="Joint_4"/>
+    <jointpos name="Joint_5_pos" joint="Joint_5"/>
+    <jointpos name="Joint_6_pos" joint="Joint_6"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="0.0 0.314 0.37 0.0 0.0 0.0"/>
+  </keyframe>
+</mujoco>
